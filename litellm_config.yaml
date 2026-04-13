@@ -1,0 +1,10 @@
+model_list:
+  - model_name: claude-opus
+    litellm_params:
+      model: bedrock/converse/arn:aws:bedrock:us-east-1:073865013699:application-inference-profile/60wuvtiefjqh
+  - model_name: claude-sonnet
+    litellm_params:
+      model: bedrock/converse/arn:aws:bedrock:us-east-1:073865013699:application-inference-profile/tdxkeni2y90b
+  - model_name: claude-haiku
+    litellm_params:
+      model: bedrock/converse/arn:aws:bedrock:us-east-1:073865013699:application-inference-profile/rk8adbod8wak

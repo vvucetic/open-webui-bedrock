@@ -1,0 +1,31 @@
+services:
+  litellm:
+    image: litellm/litellm:latest
+    platform: linux/amd64
+    volumes:
+      - ./litellm_config.yaml:/app/config.yaml
+    command: --config /app/config.yaml
+    ports:
+      - "4000:4000"
+    environment:
+      - AWS_ACCESS_KEY_ID
+      - AWS_SECRET_ACCESS_KEY
+      - AWS_SESSION_TOKEN
+      - AWS_DEFAULT_REGION=us-east-1
+
+  open-webui:
+    image: openwebui/open-webui:latest
+    ports:
+      - "3000:8080"
+    environment:
+      - OPENAI_API_BASE_URL=http://litellm:4000/v1
+      - OPENAI_API_KEY=sk-dummy
+      - OLLAMA_BASE_URL=
+      - ENABLE_OLLAMA_API=false
+    volumes:
+      - open-webui-data:/app/backend/data
+    depends_on:
+      - litellm
+
+volumes:
+  open-webui-data:
